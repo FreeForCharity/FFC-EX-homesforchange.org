@@ -538,17 +538,24 @@ async function checkSecurityTxtSync(siteConfig) {
 
   if (!siteConfig?.url) return
   const origin = siteConfig.url.replace(/\/$/, '')
+  // public/CNAME present: the site is served at the domain root only, so lines
+  // under the GitHub Pages project path would name addresses nobody serves.
+  const cname = (await readIfExists(join(PUBLIC_DIR, 'CNAME')))?.trim() || null
   const expectedLines = [
     siteConfig.contactEmail ? `Contact: mailto:${siteConfig.contactEmail}` : null,
     'Preferred-Languages: en',
     `Canonical: ${origin}/.well-known/security.txt`,
     `Canonical: ${origin}/security.txt`,
-    `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/.well-known/security.txt`,
-    `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security.txt`,
+    cname ? null : `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/.well-known/security.txt`,
+    cname ? null : `Canonical: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security.txt`,
     `Policy: ${origin}${siteConfig.vulnerabilityDisclosurePath}`,
-    `Policy: ${origin}${GITHUB_PAGES_PROJECT_PATH}${siteConfig.vulnerabilityDisclosurePath}`,
+    cname
+      ? null
+      : `Policy: ${origin}${GITHUB_PAGES_PROJECT_PATH}${siteConfig.vulnerabilityDisclosurePath}`,
     `Acknowledgments: ${origin}/security-acknowledgements`,
-    `Acknowledgments: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security-acknowledgements`,
+    cname
+      ? null
+      : `Acknowledgments: ${origin}${GITHUB_PAGES_PROJECT_PATH}/security-acknowledgements`,
   ].filter(Boolean)
 
   for (const line of expectedLines) {
