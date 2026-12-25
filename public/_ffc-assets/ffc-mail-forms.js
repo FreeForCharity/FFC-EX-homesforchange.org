@@ -156,6 +156,36 @@
     })
   })
 
+  // Divi's newsletter button is a link that its own script sends to WordPress.
+  function signup(target) {
+    var form = target.closest && target.closest('form[data-ffc-to]')
+    return form && form.querySelector('.et_pb_newsletter_button') ? form : null
+  }
+  window.addEventListener(
+    'click',
+    function (e) {
+      if (!e.target.closest || !e.target.closest('.et_pb_newsletter_button')) return
+      var form = signup(e.target)
+      if (!form) return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      form.requestSubmit()
+    },
+    true
+  )
+  window.addEventListener(
+    'keydown',
+    function (e) {
+      if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input,.et_pb_newsletter_button')) return
+      var form = signup(e.target)
+      if (!form) return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      form.requestSubmit()
+    },
+    true
+  )
+
   // Capture on window, so the old plugin scripts never see the submit.
   window.addEventListener(
     'submit',
@@ -169,7 +199,8 @@
         return !check(form, f)
       })
       if (bad.length) {
-        bad[0].focus()
+        bad[0].focus({ preventScroll: true })
+        bad[0].scrollIntoView({ block: 'center' })
         return
       }
       var to = form.getAttribute('data-ffc-to')
