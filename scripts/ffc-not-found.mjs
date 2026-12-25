@@ -12,9 +12,8 @@ const base = `/${(process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/^\/+|\/+$/g,
   '//',
   '/'
 )
-const page = join(outDir, '404.html')
-
-if (existsSync(page) && isNextBuilt(readFileSync(page, 'utf8'))) {
+for (const page of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
+  if (!existsSync(page) || !isNextBuilt(readFileSync(page, 'utf8'))) continue
   const shell = readFileSync(join(outDir, 'index.html'), 'utf8')
   const wrapped = wrapPolicyPage(shell, readFileSync(page, 'utf8'), '', 0)
   if (!wrapped) throw new Error('ffc-not-found: the home page has no content area to use')
@@ -27,5 +26,5 @@ if (existsSync(page) && isNextBuilt(readFileSync(page, 'utf8'))) {
       )
       .replace(/\s(?:current-menu-item|current_page_item|current-menu-parent)\b/g, '')
   )
-  console.log('[ffc-not-found] 404.html is in the site design')
+  console.log(`[ffc-not-found] ${page} is in the site design`)
 }

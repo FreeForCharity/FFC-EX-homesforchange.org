@@ -164,6 +164,12 @@ export function liftRelativeUrls(html, depth) {
   if (!up) return html;
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
+    // Divi loads its late stylesheet from inline JS: ["./wp-content/et-cache/..."],
+    // often with escaped slashes. Only that exact quoted "./wp-..." start is lifted.
+    .replace(
+      /(["'])\.(\\?\/)(?=wp-(?:content|includes)\\?\/)/g,
+      (m, q, slash) => `${q}${up.replace(/\//g, () => slash)}`,
+    )
     .replace(
       SRCSET_ATTRS,
       (m, a, q, v) =>
