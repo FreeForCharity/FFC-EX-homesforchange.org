@@ -3,7 +3,7 @@ import { siteUrl } from '@/lib/site.config'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy | Homes for Change',
+  title: 'Cookie Policy',
   description: 'Cookie Policy for Homes for Change website',
   // Own canonical: without it Next inherits the layout's, which points at the home page.
   alternates: { canonical: siteUrl('/cookie-policy') },
