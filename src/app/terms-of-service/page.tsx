@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { siteUrl } from '@/lib/site.config'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Homes for Change',
+  title: 'Terms of Service',
   description: 'Terms of Service for Homes for Change website',
   // Own canonical: without it Next inherits the layout's, which points at the home page.
   alternates: { canonical: siteUrl('/terms-of-service') },

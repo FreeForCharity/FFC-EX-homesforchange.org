@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig, siteUrl } from '@/lib/site.config'
 
 export const metadata: Metadata = {
-  title: `Donation Policy | ${siteConfig.name}`,
+  title: 'Donation Policy',
   description: `Donation Policy for ${siteConfig.name}`,
   // Own canonical: without it Next inherits the layout's, which points at the home page.
   alternates: { canonical: siteUrl('/donation-policy') },
@@ -58,7 +59,7 @@ export default function DonationPolicy() {
           </h2>
           <p>
             {siteConfig.name} accepts donations through PayPal. Visit the{' '}
-            <a href="/donate" className="text-primary hover:underline">
+            <a href={assetPath('/donate/')} className="text-primary hover:underline">
               Donate
             </a>{' '}
             page, or give directly via{' '}
