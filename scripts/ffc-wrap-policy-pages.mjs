@@ -210,7 +210,10 @@ function titleOf(html) {
  * the original page rather than shipping a broken one.
  */
 export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
-  const shell = String(shellHtml);
+  // Nothing in the menu is the page being read, so no entry stays marked.
+  const shell = String(shellHtml)
+    .replace(/\s(?:current-menu-item|current_page_item|current-menu-parent)\b/g, '')
+    .replace(/\saria-current="page"/g, '');
   const body = policyBody(policyHtml);
   // The whole-body fallback is for a shell with no site navigation (a
   // coming-soon screen); on a real page it would replace the header and menu.
