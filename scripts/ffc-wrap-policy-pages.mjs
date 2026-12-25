@@ -218,8 +218,12 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     contentRegion(shell) || (/<(?:header|nav)\b/i.test(shell) ? null : bodyRegion(shell));
   const depth = depthOverride ?? (route ? String(route).split('/').filter(Boolean).length : 0);
   if (!body || !region) return null;
+  // A theme's page background photo sits behind the content region, which the
+  // site's own pages cover with white sections. Without one the text is unreadable.
+  const overPhoto = /body\.custom-background\s*\{[^}]*background-image\s*:\s*url/i.test(shell);
   const block =
-    `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;padding:0 20px;` +
+    `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;` +
+    `padding:${overPhoto ? '30px 20px;background:#fff' : '0 20px'};` +
     `line-height:1.7">${body}</div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.
   let out =

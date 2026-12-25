@@ -20,6 +20,36 @@
     var tag = f.id && form.querySelector('label[for="' + f.id + '"]')
     return ((tag && tag.textContent) || f.placeholder || f.name).replace(/\*/g, '').trim()
   }
+  // Forminator's "material" forms show the label inside the empty field and move
+  // it up on focus. Its own script waited for the server, so the labels stayed
+  // above the field in a colour made for the other state.
+  function floatLabels(form) {
+    if (form.getAttribute('data-design') !== 'material') return
+    fields(form).forEach(function (f) {
+      var kind = f.tagName === 'TEXTAREA' ? 'textarea' : f.tagName === 'INPUT' ? 'input' : ''
+      var field = f.closest('.forminator-field')
+      var tag = f.id && form.querySelector('label[for="' + f.id + '"]')
+      if (!kind || !field || !tag || !f.classList.contains('forminator-' + kind)) return
+      var wrap = make('div')
+      wrap.className = 'forminator-' + kind + '--wrap'
+      f.parentNode.insertBefore(wrap, f)
+      wrap.appendChild(f)
+      tag.classList.add('forminator-floating--' + kind)
+      if (kind === 'textarea') field.style.position = 'relative'
+      function filled() {
+        field.classList.toggle('forminator-is_filled', f.value.trim() !== '')
+      }
+      f.addEventListener('focus', function () {
+        field.classList.add('forminator-is_active')
+      })
+      f.addEventListener('blur', function () {
+        field.classList.remove('forminator-is_active')
+        filled()
+      })
+      f.addEventListener('input', filled)
+      filled()
+    })
+  }
   function closePanel(form) {
     var old = form.parentNode.querySelector('.ffc-mail-note')
     if (old) old.remove()
@@ -109,6 +139,7 @@
   }
 
   forms.forEach(function (form) {
+    floatLabels(form)
     form.noValidate = true
     fields(form).forEach(function (f) {
       var counter = f.id && document.getElementById(f.id + '-description')
