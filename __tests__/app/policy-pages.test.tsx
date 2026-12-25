@@ -35,20 +35,11 @@ describe('Policy page metadata', () => {
     expect((meta.description as string).length).toBeGreaterThan(0)
   })
 
-  // The donation, cookie, terms and privacy pages speak for the charity. The
-  // security pages are Free For Charity's own policies and keep its name.
-  const charityPages = ['Cookie Policy', 'Terms of Service', 'Privacy Policy']
-  it.each(pages.filter((page) => page.name !== 'Donation Policy'))(
-    '$name title should name the organization it speaks for',
-    ({ name, meta }) => {
-      expect(meta.title).toContain(
-        charityPages.includes(name) ? 'Homes for Change' : 'Free For Charity'
-      )
-    }
-  )
-
-  it('Donation Policy title should contain the site name', () => {
-    expect(donationMeta.title).toContain('Homes for Change')
+  // The layout's title template adds the charity's name once. The security pages
+  // are Free For Charity's own policies and keep its name.
+  const ownPolicies = ['Security Acknowledgements', 'Vulnerability Disclosure Policy']
+  it.each(pages)('$name title should name the page and the policy owner once', ({ name, meta }) => {
+    expect(meta.title).toBe(ownPolicies.includes(name) ? `${name} | Free For Charity` : name)
   })
 })
 
