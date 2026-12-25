@@ -54,23 +54,14 @@ describe('deployable security artifacts', () => {
     expect(wellKnownPayload).toContain(`Canonical: ${siteConfig.url}/.well-known/security.txt`)
     expect(wellKnownPayload).toContain(`Canonical: ${siteConfig.url}/security.txt`)
     expect(wellKnownPayload).toContain(
-      `Canonical: ${siteConfig.url}/FFC-EX-homesforchange.org/.well-known/security.txt`
-    )
-    expect(wellKnownPayload).toContain(
-      `Canonical: ${siteConfig.url}/FFC-EX-homesforchange.org/security.txt`
-    )
-    expect(wellKnownPayload).toContain(
       `Policy: ${siteConfig.url}${siteConfig.vulnerabilityDisclosurePath}`
-    )
-    expect(wellKnownPayload).toContain(
-      `Policy: ${siteConfig.url}/FFC-EX-homesforchange.org${siteConfig.vulnerabilityDisclosurePath}`
     )
     expect(wellKnownPayload).toContain(
       `Acknowledgments: ${siteConfig.url}/security-acknowledgements`
     )
-    expect(wellKnownPayload).toContain(
-      `Acknowledgments: ${siteConfig.url}/FFC-EX-homesforchange.org/security-acknowledgements`
-    )
+    // public/CNAME is present, so the site is served at the domain root.
+    expect(readFixture('public/CNAME').trim()).toBe(new URL(siteConfig.url).hostname)
+    expect(wellKnownPayload).not.toContain('/FFC-EX-homesforchange.org')
 
     const expires = wellKnownPayload.match(/^Expires:\s*(.+)$/m)?.[1]
     expect(expires).toBeDefined()

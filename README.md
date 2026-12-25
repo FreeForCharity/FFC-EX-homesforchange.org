@@ -128,9 +128,8 @@ property.
 
 ## Deployment
 
-Deployed to the **default GitHub Pages URL**
-(https://freeforcharity.github.io/FFC-EX-homesforchange.org/) — no custom domain, no DNS changes.
-Cutover (adding `public/CNAME`) is a separately gated step per the migration runbook.
+Deployed to GitHub Pages and served at <https://homesforchange.org/>, the custom domain in
+`public/CNAME`.
 
 - `CI - Build and Test` validates formatting, lint, unit tests, the static build, and Playwright
   E2E tests on every PR/push.

@@ -117,20 +117,9 @@ export const siteConfig: SiteConfig = {
     'Homes for Change is a nonprofit organization providing transitional and long-term housing, counseling, and job-skills training to help unhoused and distressed families become self-sustaining.',
   shortDescription:
     'Transitional housing, counseling, and job-skills training that help unhoused families become self-sustaining.',
-  // GitHub Pages origin (bare, no path) — NOT the eventual homesforchange.org
-  // custom domain. There is no public/CNAME yet (this migration targets the
-  // default Pages URL only; cutover is a separate, later step), and
-  // deploy.yml sets NEXT_PUBLIC_BASE_PATH to /FFC-EX-homesforchange.org for
-  // exactly that case. sitePath()/siteUrl() append that basePath on top of
-  // whatever origin is configured here, so this MUST stay the GitHub Pages
-  // origin — pointing it at homesforchange.org would produce a real, live,
-  // non-resolving hybrid URL (https://homesforchange.org/FFC-EX-homesforchange.org/...)
-  // in the sitemap/robots/security.txt/canonical tags, since the custom
-  // domain does not also serve this repo's basePath (see
-  // FFC-EX-myservicehours.org's migration PR for the bug this avoids).
-  // Switch this to 'https://homesforchange.org' in the same PR that adds
-  // public/CNAME at cutover (when NEXT_PUBLIC_BASE_PATH also becomes empty).
-  url: 'https://freeforcharity.github.io',
+  // The custom domain in public/CNAME. deploy.yml builds with an empty base
+  // path while that file exists, so the two move together.
+  url: 'https://homesforchange.org',
   // No X/Twitter account was found on the live source site — leave unset
   // rather than guess.
   twitterHandle: '',
